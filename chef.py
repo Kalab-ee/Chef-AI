@@ -5,7 +5,6 @@ import json
 import time
 import os
 
-# Gerekli kütüphane kontrolü
 try:
     import pyfiglet
 except ImportError:
@@ -13,7 +12,6 @@ except ImportError:
     print("Lütfen terminale 'pip install pyfiglet' yazıp kurun.")
     sys.exit()
 
-# Renk Paleti (Cyber-Kitchen)
 class Renkler:
     HEADER = '\033[95m' # Mor
     BLUE = '\033[94m'   # Mavi
@@ -25,11 +23,9 @@ class Renkler:
     BOLD = '\033[1m'    # Kalın
     GREY = '\033[90m'   # Gri
 
-# AYARLAR
 MODEL_ADI = "llama3" 
 OLLAMA_API_URL = "http://localhost:11434/api/generate"
 
-# HAFIZA (Context)
 SON_KOMUT = "Henüz komut çalıştırılmadı."
 SON_CIKTI = "Henüz çıktı yok."
 
@@ -45,7 +41,6 @@ def acilis_animasyonu():
     """SEToolkit tarzı profesyonel açılış ekranı"""
     os.system('clear')
     
-    # Figlet Yazısı (Banner'ın içine entegre gibi)
     try:
         logo = pyfiglet.figlet_format("  CHEF  A.I.", font="slant")
         print(Renkler.GREEN + Renkler.BOLD + logo + Renkler.ENDC)
@@ -56,14 +51,12 @@ def acilis_animasyonu():
     print(f"{Renkler.YELLOW}   >>> v1.0 'GRAND OPENING' EDITION - Yetkili Şef Girişi <<<   {Renkler.ENDC}")
     print(Renkler.GREY + "══════════════════════════════════════════════════════════════" + Renkler.ENDC + "\n")
 
-    # Kısa ve net talimatlar
     print(f"{Renkler.CYAN}[*] Normal Komut: {Renkler.ENDC}Direkt yaz ve enter'a bas.")
     print(f"{Renkler.CYAN}[*] AI Sohbeti:   {Renkler.ENDC}Soru işareti ile başla (Örn: ? Bu nedir?)")
     print("-" * 62 + "\n")
 
 def komut_calistir(komut):
     try:
-        # Komut satırı görünümünü de güncelledik
         print(f"{Renkler.GREEN}┌──[ 🍳 {Renkler.BOLD}Chef İşbaşında{Renkler.ENDC} {Renkler.GREEN}]{Renkler.ENDC}")
         print(f"{Renkler.GREEN}└─> {Renkler.CYAN}{komut}{Renkler.ENDC}")
         print(f"{Renkler.GREY}[!] Servis hazırlanıyor...{Renkler.ENDC}")
@@ -96,7 +89,6 @@ def analiz_yap(komut, ciktisi):
     """
     cevap = llm_iste(prompt)
     
-    # Rapor kutusunu da güncelledik
     print(f"\n{Renkler.GREEN}╔═══[ 📝 CHEF'İN GÜNLÜĞÜ ]═════════════════════╗{Renkler.ENDC}")
     print(cevap.strip())
     print(f"{Renkler.GREEN}╚══════════════════════════════════════════════╝{Renkler.ENDC}\n")
@@ -119,7 +111,6 @@ def ana_dongu():
 
     while True:
         try:
-            # Prompt'a küçük bir alev ikonu ekleyelim
             user_input = input(f"{Renkler.RED}🔥{Renkler.ENDC}{Renkler.BOLD}chef@kali{Renkler.ENDC}:{Renkler.BLUE}~#{Renkler.ENDC} ")
             
             if user_input.lower() in ['q', 'exit']:
